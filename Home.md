@@ -16,4 +16,14 @@
 > webpack 설정은 webpack.config.js 파일을 이용한다.
 
 
+## Error Message
+* Form
+    * [EVUI][ERROR][Component명]-Message
+    * Component명은 Error 발생위치를 파악하기 위해 필요 시 하위모듈명으로도 작성 가능하다.
+
+예시
+> Chart Input Data가 존재하지 않을 시 사용하고자 하는 Error Message.
+>
+> ``[EVUI][ERROR][ChartDataStore]-Not found raw data.``
+
 
