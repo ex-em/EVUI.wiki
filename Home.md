@@ -26,6 +26,8 @@
 > ``[EVUI][ERROR][ChartDataStore]-Not found raw data.``
 
 ## Custom Console 사용
+* Form
+    * [EVUI][LOG/INFO/WARN][Component명]-Message 혹은 기본 Message 처리
 예시
 > ```javascript
 > import Console from '@/commons/utils';
