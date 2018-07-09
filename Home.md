@@ -25,4 +25,14 @@
 >
 > ``[EVUI][ERROR][ChartDataStore]-Not found raw data.``
 
+## Custom Console 사용
+예시
+> ```javascript
+> import Console from '@/commons/utils';
+> /* Code Skip ...*/
+> Console.log('Log Message'); 
+> Console.info('Info Message');
+> Console.warn('Warninng Message');
+
+
 
