@@ -191,6 +191,7 @@ CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, �
 ``` css
 	width / height
 	padding / margin
+```
 4. 윤곽과 배경
 ``` css
 	border / background
