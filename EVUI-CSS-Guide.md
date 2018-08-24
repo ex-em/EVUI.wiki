@@ -167,6 +167,7 @@
   .tree-folderpane-icon[IsImapServer="true"] { }  사용
   ```
 ### 4. 공통 적용 속성
+``` css
 box-sizing: border-box
 padding: 0
 margin: 0
@@ -175,6 +176,7 @@ margin: 0
 CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, 판독성, 유지보수성에 도움을 주므로 가능한 아래 순서로 작성하도록 한다.
 
 객체의 노출여부와 표현방식
+``` css
 	display
 	list-style
 	위치와 좌표
@@ -183,16 +185,19 @@ CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, �
 	float
 	clear
 크기와 여백
+``` css
 	width / height
 	padding / margin
 	윤곽과 배경
 	border / background
 글자와 정렬
+``` css
 	color / font
 	text-decoration
 	text-align / vertical-align
 	white-space
 내용
+``` css
 	content
 
 
