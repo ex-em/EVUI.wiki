@@ -175,31 +175,34 @@ margin: 0
 ### 5. 속성 순서
 CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, 판독성, 유지보수성에 도움을 주므로 가능한 아래 순서로 작성하도록 한다.
 
-객체의 노출여부와 표현방식
+1. 객체의 노출여부와 표현방식
 ``` css
 	display
 	list-style
-	위치와 좌표
+```
+2. 위치와 좌표
+``` css
 	position
 	top/ left / bottom / right
 	float
 	clear
 ```
-크기와 여백
+3. 크기와 여백
 ``` css
 	width / height
 	padding / margin
-	윤곽과 배경
+4. 윤곽과 배경
+``` css
 	border / background
 ```
-글자와 정렬
+5. 글자와 정렬
 ``` css
 	color / font
 	text-decoration
 	text-align / vertical-align
 	white-space
 ```
-내용
+6. 내용
 ``` css
 	content
 ```
