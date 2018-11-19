@@ -3,8 +3,8 @@ Button Spec
 
 ### 1. Props
 
-    |    이름   |   디폴트   |
-    | :-------: | :--------: |
+    | aa  |   bb      |
+    | ----- | --------- |
     | type      | 'default' |
     | html-type | 'button' |
     | size      | 'normal' |
