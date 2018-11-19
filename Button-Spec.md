@@ -3,6 +3,14 @@ Button Spec
 
 ### 1. Props
 
+    | Props Name | DataType | Description | default |
+    | ---------- | -------- | ----------- | ------- |
+    | name       | string   | Series Name | uid     |
+    | color      | string   | Series Color (HexCode) | default color set |
+    | show       | boolean  | Series Show/Hide | true |
+    | highlight  | boolean  | Series Mouse Over시 Highlight 유무 | true |
+
+
     |    이름   |   디폴트   |  타입   |           설명           |                      종류                         |
     |-----------|-----------|---------|-------------------------|---------------------------------------------------|
     | type      | 'default' | String  | 타입 설정                | 'default', 'primary', 'ghost', 'dashed', 'text'   |
