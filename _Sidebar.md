@@ -1,7 +1,7 @@
 * [Home](https://github.com/ex-em/EVUI/wiki)  
 * [Spec]()  
   * [Chart]()
-  * [Button]()
+  * [Button](https://github.com/ex-em/EVUI/wiki/Button-Spec)
 * [Convention]()  
   * [CSS]()
 * [Review]()  
