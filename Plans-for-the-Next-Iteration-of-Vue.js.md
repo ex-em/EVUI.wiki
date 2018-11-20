@@ -437,17 +437,17 @@ render(h) {
 
 1. 런타임 프로토타입을 위한 내부 피드백 (현재 단계)
 2. RFCs를 통한 공개 피드백
-3. 2.x 및 2.x-next에서 호환 가능한 기능의 소개 (https://github.com/vuejs/roadmap)
+3. 2.x 및 2.x-next에서 호환 가능한 기능의 소개 (https://github.com/vuejs/roadmap)  
    2.x의 마지막 릴리즈는 LTS가 되어 3.0 릴리즈 이후 18개월 동안 버그 및 보안에 대한 수정을 계속 이뤄갑니다.
-4. Alpha Phase
+4. Alpha Phase  
    3.0 컴파일러와 서버 측 렌더링 부분을 마무리 한 뒤 안정성 테스트의 목적으로 알파 릴리즈를 개발합니다. 
-5. Beta Phase
+5. Beta Phase  
    Vue Router, Vuex, Vue CLI, Vue DevTools 등을 업데이트 하고 코어와의 동작을 확인합니다. 또한 주요 라이브러리 개발자들과 함께 3.0 개발을 준비합니다.
-6. RC Phase
+6. RC Phase  
    API와 코드베이스가 안정적이라고 판단되면 API 개발을 끝내고 RC에 진입합니다.
-7. IE11 build
+7. IE11 build  
    3.0 마지막 릴리즈 이전에 IE11 호환성 빌드를 만듭니다.
-8. Final Release
+8. Final Release  
    솔직히 말해 이것이 언제 될 지 아직 알지 모르지만, 2019년에 완료될 가능성이 있습니다. 다시 말하지만, 특정 날짜를 맞추기보다는 견고하고 안정된 것을 배포하는 것에 더 신경을 많이 쓰고 있습니다. 끝내야 할 일이 많이 있지만, 우리는 하나 하나의 단계에 흥분하고 있습니다.
 
 
