@@ -1,13 +1,13 @@
 
 >### Desc
- - 태그는 <체크박스>, <체크박스그룹>으로 정의
+ - 태그는 &lt;ev-checkbox&gt;(이하 <체크박스>), &lt;ev-checkbox-group&gt;(이하 <체크박스그룹>)으로 정의
 
 ```
-<체크박스그룹>
-  <체크박스/>
-  <체크박스/>
-  <체크박스/>
-</체크박스그룹>
+<ev-checkbox-group>
+  <ev-checkbox/>
+  <ev-checkbox/>
+  <ev-checkbox/>
+</ev-checkbox-group>
 ```
 
  - <체크박스그룹>과 <체크박스> 태그는 부모-자식 관계로 사용해야 함
