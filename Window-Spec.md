@@ -1,6 +1,3 @@
-
-# Window Spec
-
  > body 의 component 는 slot 으로 처리
 
 ## Props
