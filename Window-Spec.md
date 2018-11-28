@@ -4,7 +4,7 @@
 
   |    이름    |        타입       | 디폴트 |  종류 |           설명          |
   |----------- |----------------- | ------ | ----- | ---------------------- |
-  | width      | [String, Number] &emsp; | 250    |  | width |
+  | width      | [String, Number] &nbsp; | 250 &nbsp; |  | width |
   | height     | [String, Number] | 250    |  | height |
   | minWidth   | [String, Number] | 150    |  | 최소 width |
   | minHeight  | [String, Number] | 150    |  | 최소 height |
