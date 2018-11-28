@@ -4,12 +4,12 @@
 
   |    이름    |        타입       | 디폴트 |  종류 |           설명          |
   |----------- |----------------- | ------ | ----- | ---------------------- |
-  | width      | [String, Number] | 250 &nbsp; |  | |
+  | width      | [String, Number] | 250    |  | |
   | height     | [String, Number] | 250    |  | |
   | minWidth   | [String, Number] | 150    |  | 최소 width |
   | minHeight  | [String, Number] | 150    |  | 최소 height |
   | title      | String           | ''     |  | header 의 title |
-  | closeType  | String           | 'hide' | 'destroy', 'hide' | close 시, 어떻게 처리할 것인지 선택 |
+  | closeType  | String           | 'hide' | 'destroy', 'hide' | close 시, <br> 어떻게 처리할 것인지 선택 |
   | resizeable | Boolean          | true   |  | window 크기 변경 가능 여부 |
 
 
