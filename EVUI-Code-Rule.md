@@ -1,15 +1,21 @@
 
-#### 1. 맨 앞에 on 을 붙이지 않는다.
+### 1. 표기법
+ - #### Kebab Case ( tag, $on, $emit )
+ - #### Camel Case ( 변수명, 함수명 )
 
-#### 2. Kebab Case 로 통일 ( tag, $on, $emit )
 ```
 ex 1)
 
-<window @before-close=".."/>
+<window @before-close="beforeClose"/>
 ```
 
 ```
 ex 2)
 
-this.$emit('beforeClose')
+this.$emit('before-close', e)
 ```
+
+
+### 2. 이벤트함수 앞에 on 을 붙이지 않는다.
+
+<br><br>
