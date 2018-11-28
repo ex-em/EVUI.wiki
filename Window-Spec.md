@@ -1,4 +1,4 @@
- > body 의 component 는 slot 으로 처리
+ >#### body 의 component 는 slot 으로 처리
 
 ## Props
 
@@ -14,6 +14,7 @@
 
 
 ## Event
+
  - onmousemove( event )
 >#### 이동 및 크기 조정 진행 중일 때의 마우스 이동 감지
 
