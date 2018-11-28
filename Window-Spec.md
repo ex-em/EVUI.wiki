@@ -4,8 +4,8 @@
 
   |    이름    |        타입       | 디폴트 |  종류 |           설명          |
   |----------- |----------------- | ------ | ----- | ---------------------- |
-  | width      | [String, Number] | 250 &nbsp; |  | width |
-  | height     | [String, Number] | 250    |  | height |
+  | width      | [String, Number] | 250 &nbsp; |  | |
+  | height     | [String, Number] | 250    |  | |
   | minWidth   | [String, Number] | 150    |  | 최소 width |
   | minHeight  | [String, Number] | 150    |  | 최소 height |
   | title      | String           | ''     |  | header 의 title |
