@@ -17,9 +17,9 @@
  - onmousemove( event )
 >#### 이동 및 크기 조정 진행 중일 때의 마우스 이동 감지
 
-                         | 파라미터 |  타입  | 설명 |
-                         | ------- | ------ | ---- |
-                         | event   | Object | Event object |
+ | 파라미터 |  타입  | 설명 |
+ | ------- | ------ | ---- |
+ | event   | Object | Event object |
  
  - onmouseup( event )
 >#### 이동 및 크기 조정 진행이 끝나고 마우스 클릭을 풀었을 때 호출
