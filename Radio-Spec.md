@@ -1,6 +1,6 @@
 
 >### Desc
- - 태그는 <라디오>(<ev-radio>), <라디오그룹>(<ev-radio-group>)으로 정의
+ - 태그는 <ev-radio>(이하 <라디오>), <ev-radio-group>(이하 <라디오그룹>)으로 정의
 
 ```
 <ev-radio-group>
