@@ -8,8 +8,8 @@
 >### Props
   |    이름     |  타입    |   디폴트  |          설명            |                    종류                           |
   | ----------- | ------- | --------- | ----------------------- | ------------------------------------------------- |
-  | html-type &nbsp; | String  | 'button'  | html 의 button 타입 | 'button', 'submit', 'reset'                |
-  | type        | String  | 'default' | 타입 설정                | 'default', 'primary', 'ghost', <br> 'dashed', 'text' |
+  | html-type   | String  | 'button'  | html 의 button 타입      | 'button', 'submit', 'reset'                       |
+  | type        | String  | 'default' | 타입 설정                | 'default', 'primary', 'ghost', <br>'dashed', 'text' |
   | size        | String  | 'medium'  | 크기 설정                | 'small', 'medium', 'large'                        |
   | shape       | String  | 'square'  | 모양 설정                | 'square', 'radius', 'circle'                      |
   | disabled    | Boolean | false     | 비활성화                 | true, false                                       |
