@@ -4,9 +4,9 @@
 
 ```
 <ev-checkbox-group>
-  <ev-checkbox/>
-  <ev-checkbox/>
-  <ev-checkbox/>
+  <ev-checkbox>텍스트</ev-checkbox>
+  <ev-checkbox>텍스트</ev-checkbox>
+  <ev-checkbox>텍스트</ev-checkbox>
 </ev-checkbox-group>
 ```
 
@@ -23,10 +23,7 @@
 
   |    이름     |   디폴트   |  타입   |          설명            |                    종류                           |
   |------------ |-----------|---------|-------------------------|---------------------------------------------------|
-  | id          |           | String  | HTML element id (required)    |  |
-  | label       |           | String  | HTML element label (required) |  |
-  | groupName   |           | String  | HTML element name             |  |
-  | checked     |   false   | Boolean | 체크 유무, <체크박스그룹> v-model 값이 현재 <체크박스> :id 값과 일치할 경우 true |  |
+  | value       |           | String  | HTML element value (required)    |  |
 
 >### Event
 >> <체크박스그룹>
@@ -34,3 +31,8 @@
  | 이름 | 파라미터 | 설명 |
  | ---- | ------- | ---- |
  | changeEvent | event | <체크박스그룹> 내 <체크박스> 변화 이벤트 감지 |
+
+>### 참고
+ - :id는 내부적으로 가지고 있으며, <체크박스>태그 내 <label for=":id">와 연동하기 위함.
+   - 현재는 ${_uid}_${value}로 되어있으나, 추후 바꿀 예정
+ - <체크박스>체크박스텍스트값</체크박스>로 태그 내부에 텍스트는 &lt;slot/&gt;을 사용함.
