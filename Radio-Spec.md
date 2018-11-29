@@ -4,9 +4,9 @@
 
 ```
 <ev-radio-group>
-  <ev-radio/>
-  <ev-radio/>
-  <ev-radio/>
+  <ev-radio>텍스트</ev-radio>
+  <ev-radio>텍스트</ev-radio>
+  <ev-radio>텍스트</ev-radio>
 </ev-radio-group>
 ```
 
@@ -23,11 +23,7 @@
 
   |    이름     |   디폴트   |  타입   |          설명            |                    종류                           |
   |------------ |-----------|---------|-------------------------|---------------------------------------------------|
-  | id          |           | String  | HTML element id (required)    |  |
-  | label       |           | String  | HTML element label (required) |  |
-  | groupName   |           | String  | HTML element name             |  |
-  | disabled    |   false   | Boolean | 사용불가 유무                  |  |
-  | checked     |   false   | Boolean | 체크 유무, <라디오그룹> v-model 값이 현재 <라디오> :id 값과 일치할 경우 true |  |
+  | value       |           | String  | HTML element value (required) |  |
 
 >### Event
 >> <라디오그룹>
@@ -35,3 +31,9 @@
  | 이름 | 파라미터 | 설명 |
  | ---- | ------- | ---- |
  | changeEvent | event | <라디오그룹> 내 <라디오> 변화 이벤트 감지 |
+
+>### 참고
+ - :id는 내부적으로 가지고 있으며, <라디오>태그 내 <label for=":id">와 연동하기 위함.
+   - 현재는 ${_uid}_${value}로 되어있으나, 추후 바꿀 예정
+ - <라디오>라디오텍스트값</라디오>로 태그 내부에 텍스트는 <slot/>을 사용함.
+
