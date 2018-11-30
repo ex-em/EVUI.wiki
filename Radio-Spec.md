@@ -25,6 +25,7 @@
   |    이름     |   디폴트   |  타입   |          설명            |                    종류                           |
   |------------ |-----------|---------|-------------------------|---------------------------------------------------|
   | value       |           | String  | HTML element value (required) |  |
+  | disabled    |   false   | Boolean | HTML element disabled attribute    |  |
 
 >### Event
 >> <라디오그룹>
