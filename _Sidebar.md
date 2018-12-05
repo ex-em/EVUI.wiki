@@ -1,6 +1,6 @@
 * [Home](https://github.com/ex-em/EVUI/wiki)  
 * [Spec]()  
-  * [Tab](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Tab)
+  * [Tabs](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Tabs)
   * [Radio](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Radio)
   * [Chart](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Chart)
   * [Button](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Button)
