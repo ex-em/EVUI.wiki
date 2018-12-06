@@ -13,5 +13,4 @@
 ## Tab-Panel Props
 | Property | Description | Type | Default |
 | -------- | ----------- | ---- | ------- |
-| title | text of tab | Boolean | false |
 | value | the name of the tab panel being activated | String | - |
