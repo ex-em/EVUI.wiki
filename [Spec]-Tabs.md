@@ -9,7 +9,6 @@
 | Event Name | Description | Return Value |
 | ---------- | ----------- | ------------ |
 | change-tab | Emitted when tab is changed. | arg[0] - before change value of tab <br/> arg[1] - after change value of tab |
-| remove-tab | Emitted when tab is removed. | value of tab
 ## Tab-Panel Props
 | Property | Description | Type | Default |
 | -------- | ----------- | ---- | ------- |
