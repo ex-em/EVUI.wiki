@@ -2,7 +2,7 @@
 ## Props
 | Property | Description | Type | Default |
 | -------- | ----------- | ---- | ------- |
-| v-model | list of item. <br/> Use v-model to enable a two-way binding. | String | first tab |
+| v-model | list of tab. <br/> Use v-model to enable a two-way binding. | String | first tab |
 | use-tab-moving | Whether to use the tab moving. | Boolean | false |
 | min-tab-width | minimum width of tab. Unit is px. | Number | 100 |
 ## Events
