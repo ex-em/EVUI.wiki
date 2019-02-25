@@ -1,270 +1,219 @@
-## Chart Spec
+# Chart Spec
 
-### 1. Input Data Structure  
+## 1. Data  
 ```javascript
 // Data Form example
-var chartData = {
-    series: {
-        'series1': { name: 'series#1', show: true, type: 'line', ...},
-        'series2': { name: 'series#2', show: true, type: 'line', ...},
-    },
-    groups: [
-        ['series1', 'series2'],
-    ],
-    data: [
-        ['x', '2018/01', '2018/02', '2018/03', '2018/04', '2018/05'],
-        ['series1', 100, 200, 300, 400, 500],
-        ['series2', 200, 100, 250, 300, 400],
-    ],
+const chartData = {
+  series: {
+    series1: { name: 'series#1', show: true, type: 'line', fill: true, point: false },
+    series2: { name: 'series#2', show: true, type: 'line', fill: true, point: false },
+  },
+  groups: [
+    ['series1', 'series2'],
+  ],
+  labels: [
+    +new Date('2017/01/01 00:00:00'),
+		+new Date('2017/01/01 00:01:00'),
+		+new Date('2017/01/01 00:02:00'),
+		+new Date('2017/01/01 00:03:00'),
+		+new Date('2017/01/01 00:04:00'),
+	],
+	data: {
+		series1: [100, 150, 51, 150, 350],
+	},
 }
 ```
-- Data 추가 방법  
-  - Vue 객체 생성 시 Insert
-   ````html
-   <template>
-       <chart
-           ref="defaultChart"
-           :data="defaultData"
-           :options="defaultOptions"
-       />  
-   </template>
-   <script>
-       export default {
-           component: { chart },
-           data() {
-               return {
-                   defaultData: {
-                       series: {
-                           series1: { name: 'series#1', show: true, ... }
-                           series2: { name: 'series#2', show: true, ... }
-                       },
-                       data: [
-                           ['x',
-                           '2018/01/01 00:00:00', '2018/01/01 00:01:00',
-                           '2018/01/01 00:02:00', '2018/01/01 04:00:00',
-                           ],
-                           ['series1', 100, 200, 300, 400],
-                           ['series2', 100, 200, 300, 400],
-                       ]
-                   }
-               };
-           },
-       }
-   </script>
-   ````
-  - Vue Component 생성 후 store 함수 이용
-   ````html
-   <template>
-       <chart
-           ref="defaultChart"
-           :data="defaultData"
-           :options="defaultOptions"
-       />  
-   </template>
-   <script>
-       export default {
-           component: { chart },
-           data() {
-                return {
-                    defaultData: {
-                        series: {},
-                        data: []
-                    }
-                };
-           },
-           mounted: {
-                // method1. set data 입력
-                this.addSeries();
-                this.addDataSet();
-                // method2. data 입력
-                this.addData();
-           },
-           methods: {
-                addSeries() {
-                     const store = this.$refs.defaultChart.chart.store;
-                     store.addSeries('series1', { name: 'series#1', show: true, ... });
-                     store.addSeries('series2', { name: 'series#2', show: true, ...  });
-                }
-                addDataSet() {
-                     const store = this.$refs.defaultChart.chart.store;
-                     const axis = [
-                         '2018/01/01 00:00:00', '2018/01/01 00:01:00',
-                         '2018/01/01 00:02:00', '2018/01/01 04:00:00',
-                     ];
-                     store.addAxisDataSet('x', axis);
-                     store.addGraphDataSet('series1', [100, 200, 300, 400, 500]);
-                }
-                addData() {
-                    const store = this.$refs.defaultChart.chart.store;
+watch를 통해 데이터 변경을 감지하므로, labels와 data property의 데이터들을 관리하면 된다.
 
-                    store.addAxisData('x', '2018/01/01 00:00:00', 0);
-                    store.addAxisData('x', '2018/01/01 00:01:00', 0);
-                    store.addAxisData('x', '2018/01/01 00:02:00', 0);
-                    store.addAxisData('x', '2018/01/01 00:03:00', 0);
+## 2. Options
+### 2.1 Axis
+- autoScaleRatio
 
-                    store.addGraphData('series1', '2018/01/01 00:00:00', 100);
-                    store.addGraphData('series1', '2018/01/01 00:01:00', 200);
-                    store.addGraphData('series1', '2018/01/01 00:02:00', 300);
-                    store.addGraphData('series1', '2018/01/01 00:03:00', 400);
-                }
-           }
-       }
-   </script>
-   ````
-### 2. Chart Axis
-- labelType
-    - time: 'fix','auto','step' scaleType 사용 가능
-    - category: 'step' 사용 가능
-    - linear: 'fix', 'auto' scaleType 사용 가능
-- scaleType
-    - auto:  
-        range props가 있더라도 무시.  
-        nice algorithm을 이용하여 max를 계산.  
-        labelType이 'linear'인 경우 
-        autoScaleRatio값의 유무에 따라 nice algorithm 처리.
-    - fix: range props를 검색 or axis data의 min, max를 계산하여 interval에 따라 N분할.
-    - step: label이 category일 경우에만 사용. axis data를 참조.
-- position: 'top','right','bottom','left' 선택 (미완성))
-- autoScaleRatio: 0.1 ~ 0.9
-- showGrid: X Axis와 Y Axis에 따라 Grid Layout Line을 그린다.
-- axisLineColor: Axis Line의 색상
-- gridLineColor: Grid Line의 색상
-- tickFormat: moment에서 제공하는 format 이용
-- range: Axis의 min/max value [min, max] range prop 사용 시 data의 x축은 생략 가능
-- labelStyle: label font style { fontSize, color, fontFamily }
-- interval: labelType - 'fix', scaleType - 'time'일 경우 사용 (constant - TIME_INTERVALS 참고)
-- isSetMinZero: minValue를 0부터 시작함 (labelType이 linear의 경우 처리 가능), stacked chart 시 true 필요.
+  | Description                   | Value            | Default |
+  | ----------------------------- | ---------------- | ------- |
+  | Axis의 Max Buffer를 위한 속성 | 0.1~0.9 (Number) | asdf    |
 
-### 2.1 Axis Using Example
-- Fix Axis
-    ```javascript
-    // example 1. fix-time axis
-    // scale이 fix일 경우 interval 필수.
-    // label이 time일 경우 tickFormat 필수.
-    var axisX = {
-        scaleType: 'fix',
-        labelType: 'time',        
-        interval: 'minute', // (require)
-        range: ['2018/01/01 00:00:00', '2018/01/01 00:03:00'], // (optionable)
-        tickFormat: 'HH:mm:ss', // (require)
-    };
-    ```
-    ```javascript
-    // example2. fix-linear axis
-    var axisY = {
-        scaleType: 'fix',
-        labelType: 'linear',        
-        interval: 100, // (require)
-        range: [0, 500], // (optionable)
-        autoScaleRatio: 0.1, // (optionable)
-    };
-    ```
-- Auto Axis
-    ```javascript
-    // example1. auto-time axis
-    // axis data의 min, max를 추출한 후 nice algorithm을 이용하여 최대값을 변경 (최소값은 min)
-    var axisX = {
-        sacleType: 'auto',
-        labelType: 'time',
-        tickFormat: 'HH:mm:ss',
-    };
-    ```
-    ```javascript
-    // exmale2. auto-linear axis 
-    var axisY = {
-        scaleType: 'auto',
-        labelType: 'linear',
-        autoScaleRatio: 0.1, // (optionable)
-    };
-    ```
-- Step Axis
-    ```javascript
-    // example1. step-time
-    var axisX = {
-        scaleType: 'step',
-        labelType: 'time',
-    };
-    ```
-    ```javascript
-    // example2. step-linear
-    var axisX = {
-        scaleType: 'step',
-        labelType: 'linear',
-    };
-    ```
-    ```javascript
-    // example3. step-category
-    // bar chart에서 사용
-    var axisX = {
-        scaleType: 'step',
-        labelType: 'category',
-    };
-    ```
+- showGrid
 
-### 3. Series
-- Common Props
+  | Description                       | Value   | Default         |
+  | --------------------------------- | ------- | --------------- |
+  | Chart의 Grid선을 그리기 위한 속성 | Boolean | truestartToZero |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | name       | string   | Series Name | uid     |
-    | color      | string   | Series Color (HexCode) | default color set |
-    | show       | boolean  | Series Show/Hide | true |
-    | highlight  | boolean  | Series Mouse Over시 Highlight 유무 | true |
+- startToZero
 
-- Line Chart (Extended Properties)
+  | Description                                                  | Value   | Default |
+  | ------------------------------------------------------------ | ------- | ------- |
+  | 해당 Axis의 시작값을 0으로 설정하는 속성 *(Linear, LogarithmType에 사용)* | Boolean | false   |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | point      | boolean  | Line Data Point 표현 유무 | false |
-    | pointSize  | number   | Line Data Point Size | 4 |
-    | pointFill  | string   | Point 내부 Color값 | default color set |
-    | pointStyle | string   | 'circle', 'triangle', 'rect',  'rectRounded', 'rectRot', <br> 'cross', 'crossRot', 'star', 'line', 'dash' | 'circle'
-    | lineWidth  | number   | Stroke Width | 2 |
-    | fill       | boolean  | Chart의 Line 및 영역을 채운다. | false |
-    | fillColor  | string   | Chart Area의 Color | default color set |
-    | fillOpacity | number  | Chart Area의 Color 투명도 (0.0 ~ 1.0) | 0.4 |
+- horizontal
 
-- Scatter Chart (Extended Properties)
+  | Description                      | Value   | Default |
+  | -------------------------------- | ------- | ------- |
+  | Horizontal Bar Chart를 위한 속성 | Boolean | false   |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | point      | boolean  | Line Data Point 표현 유무 | true |
-    | pointSize  | number   | Line Data Point Size | 4 |
-    | pointFill  | string   | Point 내부 Color값 | default color set |
-    | pointStyle | string   | 'circle', 'triangle', 'rect', 'rectRounded', 'rectRot', <br> 'cross', 'crossRot', 'star', 'line', 'dash' | 'circle'
-    | lineWidth  | number   | Stroke Width | 2 |
+- axisLineColor
 
-### 5. Chart Options
-- Primitive Type Properties
+  | Description  | Value            | Default   |
+  | ------------ | ---------------- | --------- |
+  | Axis의 선 색 | HexCode (String) | '#b4b6ba' |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | type       | string   | Legend 표시 유무 | true |
-    | width      | string/number   | %, px, number 처리 가능 | '100%' |
-    | height     | string/number   | %, px, number 처리 가능 | '100%' |
-    | itemHighlight | boolean | Chart Graph의 Item Highlight | true |
-    | seriesHighlight | boolean | Chart Legend Mouse over 시 Series Highlight | true |
-    | horizontal | boolean | Bar Chart의 Horizontal 여부 | false |
-    | thickness | number | 0.0 ~ 1.0 Bar Chart 막대의 넓이 | 1 |
-    | bufferSize | number | 차트의 전체 데이터 갯수 | null |
-    | padding    | number/object | Chart Padding | { top: 5, left: 5, right: 5, bottom: 5 } or 5 |
+- gridLineColor
 
-- Object Type Properties
-  - Legend
+  | Description        | Value            | Default   |
+  | ------------------ | ---------------- | --------- |
+  | Chart의 Grid 선 색 | HexCode (String) | '#e7e9ed' |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | show       | boolean  | Legend 표시 유무 | true |
-    | position   | string   | 'top', 'left', 'right', 'bottom' | 'right' |
-    | color      | string   | Legend Text Color (Active) | '#000' |
-    | inactive   | string | Legend Text Color (Inactive) | '#aaa' |
+- labelStyle (Object)
 
-  - title
+  | Property   | Description | Value            | Default      |
+  | ---------- | ----------- | ---------------- | ------------ |
+  | fontSize   | 글자 크기   | Number           | 12           |
+  | color      | 글자 색상   | HexCode (String) | '#333'       |
+  | fontFamilt | 글자체      | String           | 'Droid Sans' |
 
-    | Props Name | DataType | Description | default |
-    | ---------- | -------- | ----------- | ------- |
-    | show       | boolean  | Title 표시 유무 | false |
-    | height     | number   | Title Height | 40 |
-    | text       | string   | Title Text Value | '' |
-    | style      | object   | fontSize: number <br> color: hexCode <br> fontFamily: string | { <br> fontSize: 15 <br> color: '#000' <br> fontFamily: 'Droid Sans' <br>} |
+  ```javascript
+  // Example
+  const labelStyle = {
+    fontSize: 12,
+    color: '#333',
+    fontFamily: 'Droid Sans',
+  };
+  ```
+
+#### 2.1.1 Linear
+
+- interval
+
+  | Description                            | Value  | Default |
+  | -------------------------------------- | ------ | ------- |
+  | Axis의 Label 표기를 위한 interval 속성 | Number | null    |
+
+  미지정 시 Chart 내부에서 해당 Axis 데이터의 max/min value를 기반으로 interval을 구함.
+
+- 기타 참고사항
+
+  Linear Type의 Axis Label은 각 숫자 단위에 맞춰 'K', 'M', 'G'로 숫자를 변환하여 보여준다.
+  예를 들어, Label에 필요한 값이 1,500일 경우 '1.5K'로 표기한다.
+
+- Examples
+
+  ```javascript
+  const options = {
+    axesY: [{
+      type: 'linear',
+    }],
+  }
+  ```
+
+#### 2.1.2 Logarithmic
+
+- 기타 참고사항
+
+  Linear Type의 Axis Label은 각 숫자 단위에 맞춰 'K', 'M', 'G'로 숫자를 변환하여 보여준다.
+  예를 들어, Label에 필요한 값이 1,500일 경우 '1.5K'로 표기한다.
+
+- Examples
+
+  ```javascript
+  const options = {
+    axesY: [{
+      type: 'log',
+    }],
+  };
+  ```
+
+#### 2.1.3 Time
+
+- interval
+
+  | Description                     | Value                                                        | Default |
+  | ------------------------------- | ------------------------------------------------------------ | ------- |
+  | Axis Label 표기를 위한 interval | 'millisecond', 'second', 'minute', 'hour', 'day', 'week' ,'month', 'quarter', 'year' (String) | null    |
+
+  각 시간 단위에 따른 millisecond 값을 구하여 계산함.
+
+- timeFormat
+
+  moment의 timeFormat 이용
+
+  참고 URL: https://momentjs.com/docs/#/parsing/string-format/
+
+- Examples
+
+  ```javascript
+  const options = {
+    axesX: [{
+      type: 'time',
+      timeFormat: 'HH:mm:ss',
+      interval: 'minute',
+    }],
+  };
+  ```
+
+#### 2.1.4 Step
+
+- timeMode
+
+  | Description                    | Value                | Default |
+  | ------------------------------ | -------------------- | ------- |
+  | Step Axis를 Time 기반으로 변경 | true/false (Boolean) | false   |
+
+- timeFormat
+
+  moment의 timeFormat 이용
+
+  참고 URL: https://momentjs.com/docs/#/parsing/string-format/
+
+### 2.2 Sub Property
+
+- Title (Object)
+  **Chart 상단**에 해당 Chart의 Title을 생성
+
+  | Property         | Description       | Value            | Default |
+  | ---------------- | ----------------- | ---------------- | ------- |
+  | show             | Title 표시 여부   | Boolean          |         |
+  | height           | Title 영역의 높이 | Number           |         |
+  | text             | Title명           | String           | ''      |
+  | style.fontSize   | 글자 크기         | Number           |         |
+  | style.color      | 글자 색상         | HexCode (String) | ''      |
+  | style.fontFamily | 글자체            |                  | ''      |
+
+  
+
+- Legend (Object)
+
+  Chart의 4방향에 Legend를 생성
+
+  | Property | Description                                   | Value                                     | Default |
+  | -------- | --------------------------------------------- | ----------------------------------------- | ------- |
+  | show     | Legend 표시 여부                              | Boolean                                   | true    |
+  | position | Legend 위치                                   | 'top', 'right', 'bottom', 'left' (String) | 'right' |
+  | color    | Legend 색상 (Active)                          | HexCode(String)                           | '#000'  |
+  | inactive | Legend 색상 (InActive)                        | HexCode(String)                           | '#aaa'  |
+  | width    | Legend의 넓이 *('left', 'right'의 경우 조절)* | Number                                    | 140     |
+  | height   | Legend의 높이 *('top', 'bottom'의 경우 조절)* | Number                                    | 24      |
+
+- width
+
+  | Description                         | Value         | Default |
+  | ----------------------------------- | ------------- | ------- |
+  | Chart의 넓이 ('150px', '100%', 150) | String/Number | '100%'  |
+
+- height
+
+  | Description                         | Value         | Default |
+  | ----------------------------------- | ------------- | ------- |
+  | Chart의 높이 ('150px', '100%', 150) | String/Number | '100%'  |
+
+- horizontal
+
+  | Description                 | Value   | Default |
+  | --------------------------- | ------- | ------- |
+  | Bar Chart의 Horizontal 여부 | Boolean | false   |
+
+- thickness
+
+  | Description             | Value          | Default |
+  | ----------------------- | -------------- | ------- |
+  | Bar Chart의 각 Bar 넓이 | 0.1~1 (Number) | 1       |
 
