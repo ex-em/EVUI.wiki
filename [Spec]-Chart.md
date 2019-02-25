@@ -106,6 +106,7 @@ watch를 통해 데이터 변경을 감지하므로, labels와 data property의 
   ```
 
 #### 2.1.2 Logarithmic
+- Logarithmic Type Axis는 Axis의 min max를 로그로 계산하여 자동으로 추가 buffer값을 제공한다.
 
 - 기타 참고사항
 
