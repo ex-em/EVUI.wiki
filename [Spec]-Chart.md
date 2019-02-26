@@ -31,7 +31,7 @@ watch를 통해 데이터 변경을 감지하므로, labels와 data property의 
 
   | Description                   | Value            | Default |
   | ----------------------------- | ---------------- | ------- |
-  | Axis의 Max Buffer를 위한 속성 | 0.1~0.9 (Number) | asdf    |
+  | Axis의 Max Buffer를 위한 속성 | 0.1~0.9 (Number) | null    |
 
 - showGrid
 
