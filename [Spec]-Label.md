@@ -3,10 +3,9 @@
 ```html
 <ev-label
   :value="'label text'"
-  :width="'100%'"
-  :height="'100%'"
+  :size="'medium'"
   :textAlign="'left'"
-  :verticalAlign="'middle'"
+  :user-cls="'user-define-class'"
 />
 ```
 
@@ -14,8 +13,8 @@
 | Props Name | DataType | Description | default |
 | ---------- | -------- | ----------- | ------- |
 | value      | String | Label Text Value | default color set |
-| width      | String, Number | 100, 100%, '100px' | '100%' |
-| height  | String, Number | 100, 100%, '100px' | '100%' |
+| size | String | 'small', 'medium', 'large' | 'medium' |
 | textAlign | String | 'left', 'center', 'right' | 'center' |
-| verticalAlign | String | 'top', 'middle', 'bottom' | 'middle' |
+| userCls | String | User Define Class | '' |
+
 
