@@ -60,7 +60,7 @@
  | ------- | ------ | ---- |
  | this    | Object | window scope |
 
- - resize( event, positionInfo )
+ - resize (event, positionInfo)
 >#### header 를 더블 클릭 시 호출
 
  |   파라미터    |  타입  | 설명 |
