@@ -226,7 +226,7 @@ CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, �
 
 | 내용 | z-index |
 | ---- | ------- |
-| tooltip | 800 |
+| tooltip | 850 |
 | loading mask | 300 |
 | window | 700 |
 
