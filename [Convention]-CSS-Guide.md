@@ -226,13 +226,13 @@ CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, �
 
 | 내용 | z-index |
 | ---- | ------- |
-| message | 900 |
-| message box | 1000 |
-| tooltip | 850 |
 | loading mask | 300 |
 | window | 700 |
 | window-modal | 710 |
 | date picker | 750 |
+| tooltip | 850 |
+| message | 900 |
+| message box | 1000 |
 
 - tooltip은 차트나 그리드 내 필터 등 의미  
      (datepicker의 calendar/ selectbox의 dropdown 메뉴 등 기타 프레임 내에서 상단에 올라와야 하는 것들은 100으로 지정)
