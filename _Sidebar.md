@@ -7,6 +7,7 @@
   * [Window](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Window)
   * [Checkbox](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Checkbox)
   * [Label](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Label)
+  * [Icon](https://github.com/ex-em/EVUI/wiki/%5BSpec%5D-Icon)
 * [Convention]()  
   * [CSS](https://github.com/ex-em/EVUI/wiki/%5BConvention%5D-CSS-Guide)
   * [Coding Rule](https://github.com/ex-em/EVUI/wiki/%5BConvention%5D-Coding-Rule)
