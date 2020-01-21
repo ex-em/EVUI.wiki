@@ -28,7 +28,7 @@
   }
   // good (width, style, color 순)
   div {
-      border:1px solid #000;
+      border:1px solid #000000;
   }
   ```
 
@@ -45,7 +45,7 @@
   }
   // good (color, image, repeat, attachment, position 순)
   div {
-      background:#f00 url(background.gif) no-repeat fixed 0 0;
+      background:#FF0000 url(background.gif) no-repeat fixed 0 0;
   }
   ```
 
