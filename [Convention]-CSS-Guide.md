@@ -228,9 +228,9 @@ CSS 속성 순위는 포퍼먼스 향상에는 영향이 없으나 일관성, �
 | ---- | ------- |
 | loading mask | 300 |
 | window | 700 |
-| window-modal | 710 |
+| window modal | 720 |
 | date picker | 750 |
-| tooltip | 850 |
+| tooltip, context menu | 850 |
 | message | 900 |
 | message box | 1000 |
 
