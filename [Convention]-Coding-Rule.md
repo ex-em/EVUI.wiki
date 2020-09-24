@@ -37,3 +37,13 @@ export default {
 ### 2. 이벤트함수 앞에 on 을 붙이지 않는다.
 
 <br><br>
+
+
+
+### REF.
+
+1) 파일명 규칙 : https://vuejs.org/v2/style-guide/#Single-file-component-filename-casing-strongly-recommended
+  - PascalCase or kebab-case
+
+2) custom tag 규칙 : https://html.spec.whatwg.org/multipage/custom-elements.html
+  - kebab-case
